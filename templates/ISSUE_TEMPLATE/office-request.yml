@@ -1,0 +1,38 @@
+name: Office request
+description: A change or report requested by a client office. Triaged by the project lead or coordinator.
+type: Feature
+labels: [sao_requested]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include names, student numbers or other personal data. Refer to records by their ID in the system.
+  - type: input
+    id: office
+    attributes: { label: Requesting office, description: "Office or unit, not a person's name, e.g. Office of Scholarships and Grants" }
+    validations: { required: true }
+  - type: textarea
+    id: need
+    attributes: { label: What the office needs, description: The problem or request in the office's own words, and why it matters to them. }
+    validations: { required: true }
+  - type: input
+    id: deadline
+    attributes: { label: Needed by, description: "Date and the reason for it, e.g. 2027-01-15, before the next application window" }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of request
+      options:
+        - Data fix or report (no code change)
+        - Small change (about a day, one app)
+        - New feature (more than a day or several apps)
+        - Not sure
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How the office will check it is done. Given / When / Then if possible; triage can complete this.
+      placeholder: "1. Given ... When ... Then ..."
+  - type: textarea
+    id: questions
+    attributes: { label: Questions for the office, description: "Clarifications needed before work starts, with answers once received." }

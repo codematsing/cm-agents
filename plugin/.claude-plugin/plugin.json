@@ -1,7 +1,7 @@
 {
   "name": "cm-agents",
   "version": "0.1.0",
-  "description": "Commit, review, issue-writing and planning skills for Django projects, with shared review rules.",
+  "description": "Commit, review, triage, issue-writing, planning and implementation skills for Django projects, with shared review, security and coding rules.",
   "author": { "name": "codematsing" },
   "license": "MIT",
   "repository": "https://github.com/codematsing/cm-agents"

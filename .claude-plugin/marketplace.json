@@ -5,7 +5,7 @@
     {
       "name": "cm-agents",
       "source": "./plugin",
-      "description": "Commit, review, issue-writing and planning skills for Django projects, with shared review rules."
+      "description": "Commit, review, triage, issue-writing, planning and implementation skills for Django projects, with shared review, security and coding rules."
     }
   ]
 }
