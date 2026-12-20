@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Reject commit messages that don't start with "#<issue>: ".
+# Exempt: release commits, merges, reverts, fixups.
+set -euo pipefail
+msg_file="$1"
+first_line="$(grep -v '^#\s' "$msg_file" | grep -v '^\s*$' | head -n1 || true)"
+if [[ "$first_line" =~ ^#[0-9]+:\ .+ ]] \
+  || [[ "$first_line" =~ ^release:\ v[0-9]+\.[0-9]+\.[0-9]+ ]] \
+  || [[ "$first_line" =~ ^(Merge|Revert|fixup!|squash!) ]]; then
+  exit 0
+fi
+echo "Commit message must start with '#<issue>: <issue title>', for example:" >&2
+echo "  #1427: Fix max_items limit in scholar list" >&2
+echo "Got: $first_line" >&2
+exit 1

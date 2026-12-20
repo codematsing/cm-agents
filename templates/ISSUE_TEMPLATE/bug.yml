@@ -1,0 +1,29 @@
+name: Bug report
+description: Something that worked, or should work, is broken.
+type: Bug
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes: { label: Summary, description: What is wrong, in one or two sentences. }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. Go to ...\n2. Click ...\n3. See error" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected behaviour }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: Traceback or screenshots, description: Remove names, IDs and other personal data first., render: text }
+  - type: input
+    id: area
+    attributes: { label: Affected area, description: "App, page or module, e.g. scholarships / list view" }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Acceptance criteria, description: How we know it's fixed. Given / When / Then if possible. }
+  - type: textarea
+    id: agent
+    attributes: { label: Agent instructions, description: "Anything an agent must not change, or when it should stop and ask." }

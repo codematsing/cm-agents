@@ -1,0 +1,21 @@
+- id: cm-commit-msg
+  name: "cm-agents: commit message is '#<issue>: <title>'"
+  entry: git-hooks/commit-msg
+  language: script
+  stages: [commit-msg]
+  always_run: true
+
+- id: cm-prepare-commit-msg
+  name: "cm-agents: draft commit message with Claude"
+  entry: git-hooks/prepare-commit-msg
+  language: script
+  stages: [prepare-commit-msg]
+  always_run: true
+
+- id: cm-pre-push-review
+  name: "cm-agents: warn when the review score is missing or failing"
+  entry: git-hooks/pre-push
+  language: script
+  stages: [pre-push]
+  always_run: true
+  pass_filenames: false

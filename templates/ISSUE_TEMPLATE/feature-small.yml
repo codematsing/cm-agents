@@ -1,0 +1,32 @@
+name: Small feature
+description: A change of about a day or less, in one app, with no model changes.
+type: Feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes: { label: Goal, description: "As a [role], I want [feature], so that [benefit]." }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Numbered, testable scenarios.
+      placeholder: "1. Given ... When ... Then ..."
+    validations: { required: true }
+  - type: input
+    id: area
+    attributes: { label: Affected area, description: "App, views, templates" }
+    validations: { required: true }
+  - type: textarea
+    id: tests
+    attributes: { label: Test plan, description: Tests to add and how to check it on the dev site. }
+  - type: textarea
+    id: agent
+    attributes: { label: Agent instructions, description: "What an agent may do alone, when to stop and ask, what it must never touch." }
+  - type: checkboxes
+    id: breaking
+    attributes:
+      label: Breaking change
+      options:
+        - label: This changes behaviour that users or other code depend on (add the `breaking` label).

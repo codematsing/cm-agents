@@ -1,0 +1,87 @@
+name: Large feature (agent-ready)
+description: More than a day of work, a model change, or more than one app. Written so an agent can plan and build it.
+type: Feature
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Fill every section. An agent should be able to finish this using only this issue and the repo. Open questions must be empty before work starts. `/create-issue` and `/plan-issue` can draft this for you."
+  - type: textarea
+    id: goal
+    attributes: { label: Goal, description: Who benefits and what changes for them, in one or two sentences. }
+    validations: { required: true }
+  - type: textarea
+    id: background
+    attributes: { label: Background and links, description: "Related issues, PRs, docs pages, the request it came from." }
+  - type: textarea
+    id: scope
+    attributes: { label: Scope, description: What is included. }
+    validations: { required: true }
+  - type: textarea
+    id: out-of-scope
+    attributes: { label: Out of scope, description: What must not change. }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Numbered Given / When / Then scenarios. Each becomes at least one test.
+      placeholder: "1. Given ... When ... Then ...\n2. Given ... When ... Then ..."
+    validations: { required: true }
+  - type: textarea
+    id: affected
+    attributes: { label: Affected areas, description: "Apps, models, views, templates, Celery tasks, settings. List the AGENTS.md files to read first." }
+    validations: { required: true }
+  - type: textarea
+    id: framework
+    attributes: { label: Framework to follow, description: "Base classes, mixins and patterns to reuse (see the project review checklist)." }
+  - type: textarea
+    id: data
+    attributes: { label: Data and migrations, description: "New or changed models, data migrations, backfills, effect on existing records. Migrations are made on the release branch." }
+  - type: textarea
+    id: security
+    attributes: { label: Security and privacy, description: "Permissions, personal data touched, encryption helpers." }
+  - type: textarea
+    id: plan
+    attributes:
+      label: Implementation plan
+      description: Ordered phases, each small and verifiable. Phases over about a day become sub-issues.
+      placeholder: "- [ ] Phase 1: ...\n- [ ] Phase 2: ..."
+    validations: { required: true }
+  - type: textarea
+    id: tests
+    attributes: { label: Test plan, description: "Tests to add (unit, view, permission), commands to run, manual checks on the dev site." }
+    validations: { required: true }
+  - type: textarea
+    id: docs
+    attributes: { label: Docs to update, description: "docs pages, AGENTS.md, Mermaid diagrams." }
+  - type: textarea
+    id: rollout
+    attributes: { label: Rollout and rollback, description: "Feature flag or not, deploy order, how to undo." }
+  - type: textarea
+    id: agent
+    attributes:
+      label: Agent instructions
+      description: What the agent may do alone, when it must stop and ask, and what it must never do.
+      value: |
+        May: implement the phases above on a feature branch, add tests, update docs.
+        Stop and ask: a model change not in the plan; changes outside the affected areas; unclear acceptance criteria.
+        Never: push to main or a release branch; edit released migrations; skip hooks or tests.
+  - type: textarea
+    id: questions
+    attributes: { label: Open questions, description: Must be empty before an agent starts. }
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of done
+      options:
+        - label: Lint and tests pass; changed lines have at least 80% coverage
+        - label: Review score 80 or above with no blockers
+        - label: Docs, AGENTS.md and diagrams updated
+        - label: "Commits use #<issue>: <issue title>"
+  - type: checkboxes
+    id: breaking
+    attributes:
+      label: Breaking change
+      options:
+        - label: This changes behaviour that users or other code depend on (add the `breaking` label).

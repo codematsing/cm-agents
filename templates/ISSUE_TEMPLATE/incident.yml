@@ -1,0 +1,25 @@
+name: Incident report
+description: A problem reported by a user in production.
+type: Incident
+labels: [incident]
+body:
+  - type: input
+    id: reported-by
+    attributes: { label: Reported by (role or office, not personal names) }
+  - type: input
+    id: module
+    attributes: { label: Module involved }
+    validations: { required: true }
+  - type: textarea
+    id: summary
+    attributes: { label: Summary }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected behaviour }
+  - type: textarea
+    id: evidence
+    attributes: { label: Traceback, error tracker link or screenshots, description: Remove personal data first. }

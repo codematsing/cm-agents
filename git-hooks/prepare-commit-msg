@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Prefill the commit message with a Claude draft. Skipped when:
+# - CLAUDE_SKIP=1, or the claude CLI isn't installed
+# - git already supplied a message (-m, merge, squash, amend)
+set -uo pipefail
+msg_file="$1"; source="${2:-}"
+[[ "${CLAUDE_SKIP:-0}" == "1" ]] && exit 0
+[[ -n "$source" ]] && exit 0
+command -v claude >/dev/null || exit 0
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+issue="$(printf '%s' "$branch" | grep -oE '[0-9]+' | head -n1 || true)"
+title=""
+if [[ -n "$issue" ]] && command -v gh >/dev/null; then
+  title="$(gh issue view "$issue" --json title --jq .title 2>/dev/null || true)"
+fi
+diff="$(git diff --staged --stat; git diff --staged | head -c 40000)"
+prompt="Write a git commit message for this staged diff.
+First line exactly: #${issue:-<issue>}: ${title:-<issue title>}
+Then a blank line and 1-4 short lines on what changed and why. No other text.
+$diff"
+draft="$(printf '%s' "$prompt" | timeout 60 claude -p 2>/dev/null || true)"
+if [[ -n "$draft" ]]; then
+  { printf '%s\n' "$draft"; cat "$msg_file"; } > "$msg_file.tmp" && mv "$msg_file.tmp" "$msg_file"
+fi
+exit 0

@@ -1,0 +1,89 @@
+# Reusable workflow: Claude review score for a pull request.
+# Call it from a project's CI:
+#   jobs:
+#     review:
+#       uses: codematsing/cm-agents/.github/workflows/review.yml@v0.1.0
+#       with: { cm_agents_ref: v0.1.0 }
+#       secrets: { ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} }
+name: cm-agents review
+
+on:
+  workflow_call:
+    inputs:
+      cm_agents_ref:
+        description: Tag of cm-agents whose rules to use (match the tag in `uses:`)
+        type: string
+        default: main
+      pass_score:
+        type: number
+        default: 80
+      runs_on:
+        description: Runner labels as a JSON array
+        type: string
+        default: '["self-hosted", "linux"]'
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(inputs.runs_on) }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: codematsing/cm-agents
+          ref: ${{ inputs.cm_agents_ref }}
+          path: .cm-agents
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Review the PR diff
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff "$BASE_SHA"...HEAD > /tmp/pr.diff
+          claude -p --allowedTools "Read,Grep,Glob,Write" <<PROMPT
+          Review the pull request diff in /tmp/pr.diff, following .cm-agents/plugin/skills/review/SKILL.md.
+          Rules: the project's AGENTS.md files and review checklist (docs/review-checklist.*) first,
+          then .cm-agents/rules/review-checklist.md. Read the surrounding code as needed.
+          Hard-gate results come from the project's other CI jobs; don't run them here.
+          Write the JSON result described in the checklist to review.json and a short Markdown
+          summary to review.md. Do not modify any other file.
+          PROMPT
+
+      - name: Post the score on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          test -f review.md && gh pr comment "$PR" --body-file review.md --edit-last || gh pr comment "$PR" --body-file review.md
+
+      - name: Fail below the pass score or on a blocker
+        env:
+          PASS_SCORE: ${{ inputs.pass_score }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          r = json.load(open("review.json"))
+          blockers = [f for f in r.get("findings", []) if f.get("severity") == "blocker"]
+          score = r.get("score", 0)
+          print(f"Score {score}, blockers {len(blockers)}")
+          if blockers or score < float(os.environ["PASS_SCORE"]):
+              sys.exit(1)
+          PY

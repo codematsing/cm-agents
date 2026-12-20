@@ -1,0 +1,14 @@
+name: Task
+description: Maintenance or project work that isn't a bug or a feature.
+type: Task
+body:
+  - type: textarea
+    id: summary
+    attributes: { label: Summary }
+    validations: { required: true }
+  - type: textarea
+    id: subtasks
+    attributes: { label: Subtasks, value: "- [ ] Subtask 1\n- [ ] Subtask 2" }
+  - type: textarea
+    id: done
+    attributes: { label: Done when }

@@ -1,0 +1,11 @@
+{
+  "name": "cm-agents",
+  "owner": { "name": "codematsing" },
+  "plugins": [
+    {
+      "name": "cm-agents",
+      "source": "./plugin",
+      "description": "Commit, review, issue-writing and planning skills for Django projects, with shared review rules."
+    }
+  ]
+}

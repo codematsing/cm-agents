@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Warn (never block) when the last /commit review for HEAD is missing or failing.
+# CI is the hard gate.
+set -uo pipefail
+dir="$(git rev-parse --git-dir)/cm-agents"
+tree="$(git rev-parse 'HEAD^{tree}')"
+file="$dir/review-$tree.json"
+if [[ ! -f "$file" ]]; then
+  echo "cm-agents: no review score for HEAD. Run /review (or /commit) in Claude Code. CI will review the PR." >&2
+  exit 0
+fi
+python3 - "$file" <<'PY' >&2
+import json, sys
+r = json.load(open(sys.argv[1]))
+status = "passes" if r.get("pass") else "FAILS"
+print(f"cm-agents: review score {r.get('score')} {status}.")
+for f in r.get("findings", []):
+    if f.get("severity") in ("blocker", "major"):
+        print(f"  [{f['severity']}] {f.get('rule')}: {f.get('file')}:{f.get('line')} {f.get('message')}")
+PY
+exit 0
