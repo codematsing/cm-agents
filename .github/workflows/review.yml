@@ -61,7 +61,9 @@ jobs:
           claude -p --allowedTools "Read,Grep,Glob,Write" <<PROMPT
           Review the pull request diff in /tmp/pr.diff, following .cm-agents/plugin/skills/review/SKILL.md.
           Rules: the project's AGENTS.md files and review checklist (docs/review-checklist.*) first,
-          then .cm-agents/rules/review-checklist.md. Read the surrounding code as needed.
+          then .cm-agents/plugin/rules/review-checklist.md, review-style.md, principles.md and
+          security.md in the same folder. Paths the skill gives under the plugin root are under
+          .cm-agents/plugin. Read the surrounding code as needed.
           Hard-gate results come from the project's other CI jobs; don't run them here.
           Write the JSON result described in the checklist to review.json and a short Markdown
           summary to review.md. Do not modify any other file.

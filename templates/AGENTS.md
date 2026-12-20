@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- Starter from cm-agents. Keep it dense: bullets, no prose. See cm-agents rules/agents-md-guide.md. -->
+<!-- Starter from cm-agents. Keep it dense: bullets, no prose. See cm-agents plugin/rules/agents-md-guide.md. -->
 
 ## Project
 - What this project is, in one line.
@@ -13,7 +13,7 @@
 - Commits: `#<issue>: <issue title>`. Branches: `feature/<issue>-<name>`, `bug/<issue>-<name>`.
 
 ## Rules for agents
-- Follow cm-agents `rules/agent-guardrails.md`.
+- Follow cm-agents `plugin/rules/agent-guardrails.md`.
 - <project-specific stop-and-ask rules>
 
 ## Key files

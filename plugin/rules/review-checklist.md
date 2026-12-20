@@ -2,7 +2,9 @@
 
 The `/review` skill and the CI review workflow score a change against these rules. A project's own checklist (`docs/review-checklist.rst` or `.md`) adds its framework classes, naming rules and domain rules, and wins where they differ.
 
-Every finding must name the rule it breaks in brackets, for example `[Framework]`, `[SRP]`, `[Typing]`, `[OWASP A01]`, and the existing code it compared against.
+Every finding must name the rule it breaks in brackets, for example `[Framework]`, `[SRP]`, `[Typing]`, `[OWASP A01]`, and the existing code it compared against. Write findings as `review-style.md` describes; in that file, **Important** means major here.
+
+Related rules: `principles.md` (section 7), `security.md` (section 9), `django-conventions.md` (sections 2, 3 and 8), `testing.md` (hard gates).
 
 ## Score
 
@@ -21,7 +23,7 @@ Every finding must name the rule it breaks in brackets, for example `[Framework]
 Output JSON:
 
 ```json
-{"score": 87, "pass": true, "findings": [{"severity": "minor", "rule": "Naming", "file": "apps/x/views.py", "line": 42, "message": "...", "compared_with": "apps/y/views.py:30"}]}
+{"score": 87, "pass": true, "findings": [{"severity": "minor", "category": "naming", "confirm": false, "rule": "Naming", "file": "apps/x/views.py", "line": 42, "message": "...", "compared_with": "apps/y/views.py:30"}]}
 ```
 
 ## 1. Fit with the existing framework (checked first)
